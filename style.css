@@ -1,0 +1,403 @@
+:root {
+  --brand-blue: royalblue;
+  --brand-navy: navy;
+  --brand-green: forestgreen;
+  --brand-red: crimson;
+  --text-dark: dimgray;
+  --text-heading: darkslategray;
+  --surface-white: white;
+  --surface-light: ghostwhite;
+  --border-light: gainsboro;
+  --shadow: lightgray;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, whitesmoke, gainsboro);
+}
+
+header {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-navy));
+  box-shadow: 0 4px 12px gray;
+}
+
+header h1 {
+  margin-bottom: 0.4rem;
+  font-size: 2rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--surface-white);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.tab-btn,
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  background: var(--brand-blue);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.tab-btn {
+  border: 2px solid transparent;
+  border-radius: 25px;
+}
+
+.tab-btn:hover,
+button:hover {
+  background: mediumblue;
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+}
+
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem 3rem;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--brand-blue);
+  font-size: 1.6rem;
+  color: var(--brand-blue);
+}
+
+.question-card {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border-left: 5px solid var(--brand-blue);
+  border-radius: 12px;
+  background: var(--surface-white);
+  box-shadow: 0 3px 12px var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.question-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px gray;
+}
+
+.question-card.full-width {
+  border-left-color: var(--brand-navy);
+}
+
+.question-card h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+  color: var(--brand-navy);
+}
+
+.question-card p {
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+.question-card code {
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: firebrick;
+  background: whitesmoke;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.btn-red {
+  background: var(--brand-red);
+}
+
+.btn-red:hover {
+  background: darkred;
+}
+
+.btn-green {
+  background: var(--brand-green);
+}
+
+.btn-green:hover {
+  background: darkgreen;
+}
+
+.btn-blue {
+  background: var(--brand-blue);
+}
+
+.btn-blue:hover {
+  background: mediumblue;
+}
+
+.btn-primary {
+  background: var(--brand-green);
+}
+
+.btn-primary:hover {
+  background: darkgreen;
+}
+
+.btn-secondary {
+  background: dimgray;
+}
+
+.btn-secondary:hover {
+  background: var(--text-heading);
+}
+
+.output {
+  display: none;
+  max-height: 400px;
+  margin-top: 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+  border-radius: 8px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: lightgray;
+  background: darkslategray;
+}
+
+.output:not(:empty) {
+  display: block;
+}
+
+.result-text {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.result-text:not(:empty) {
+  display: block;
+}
+
+.result-text.success {
+  border: 1px solid palegreen;
+  color: darkgreen;
+  background: honeydew;
+}
+
+.result-text.error {
+  border: 1px solid lightpink;
+  color: firebrick;
+  background: mistyrose;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.form-group input {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.55rem 0.8rem;
+  border: 1.5px solid lightgray;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--brand-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px lightsteelblue;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.student-form {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background: var(--surface-light);
+}
+
+.student-form h4 {
+  margin-bottom: 1rem;
+  color: var(--brand-navy);
+}
+
+#sms-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface-white);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+#sms-table th,
+#sms-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+}
+
+#sms-table th {
+  font-weight: 600;
+  color: white;
+  background: var(--brand-blue);
+}
+
+#sms-table tr:hover {
+  background: whitesmoke;
+}
+
+#sms-table .delete-btn {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  background: var(--brand-red);
+}
+
+#sms-table .delete-btn:hover {
+  background: darkred;
+}
+
+#dom-q6-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px gray;
+}
+
+#dom-q7-list,
+#dom-q8-list {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+}
+
+#dom-q7-list li,
+#dom-q8-list li {
+  margin-bottom: 0.4rem;
+  padding: 0.3rem 0;
+}
+
+.styled-para {
+  font-size: 20px;
+  font-weight: bold;
+  background-color: lightgray;
+}
+
+.styled-heading {
+  color: blue;
+}
+
+footer {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: white;
+  background: blue;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .question-card {
+    padding: 1.1rem;
+  }
+
+  #sms-table {
+    font-size: 0.85rem;
+  }
+
+  #sms-table th,
+  #sms-table td {
+    padding: 0.5rem;
+  }
+}
